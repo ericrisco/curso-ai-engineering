@@ -1,5 +1,7 @@
 langgraph>=1.0,<2
 tiktoken
+openai
+anthropic
 jupyter
 nbformat
 nbclient

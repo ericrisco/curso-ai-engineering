@@ -3,7 +3,7 @@
 Uso:
     python herramientas/comprobar.py                 todas las clases
     python herramientas/comprobar.py 01              solo la clase 01
-    python herramientas/comprobar.py 01 --proveedor gemini   con un modelo real (la clave, en el entorno)
+    python herramientas/comprobar.py 01 --proveedor openai   con un modelo real (la clave, en el entorno)
 
 Necesita: pip install -r requirements.txt
 """

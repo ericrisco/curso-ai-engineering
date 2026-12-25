@@ -30,7 +30,7 @@ jupyter lab
 ## Claves de API
 
 - Siempre que se puede, el cuaderno arranca sin clave, en modo `simulado`, con respuestas grabadas de una ejecución real.
-- Para usar un modelo de verdad sin pagar, saca una clave de Gemini en [Google AI Studio](https://aistudio.google.com/apikey). La capa gratuita tiene límites, y Google puede usar lo que envías para mejorar sus productos.
+- Para usar un modelo de verdad puedes elegir entre Anthropic, OpenAI, OpenRouter, Together y Nextbit. OpenRouter tiene [modelos gratuitos](https://openrouter.ai/models?max_price=0), con un límite de peticiones al día. No les mandes datos privados.
 - Guarda las claves en los secretos de Colab o en variables de entorno. Nunca dentro de un cuaderno.
 
 ## ¿Has encontrado un error?

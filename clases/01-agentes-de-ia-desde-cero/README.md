@@ -26,11 +26,11 @@ Programas un agente que pide la leche que le falta a una cafetería. Primero con
 2. Ejecuta las celdas en orden. Funciona sin clave, en modo `simulado`.
 3. Cuando quieras usar un modelo real, cambia `PROVEEDOR` y guarda tu clave en los secretos de Colab.
 
-**Coste:** cero en modo `simulado` y con la capa gratuita de Gemini. Con un proveedor de pago, mira sus precios antes de lanzar la medición: con 5 intentos son unas 70 llamadas cortas.
+**Coste:** cero en modo `simulado`. OpenRouter tiene modelos gratuitos, con 50 peticiones al día si no has comprado saldo: dan para seguir la clase, pero la medición se queda corta. Con un proveedor de pago, mira sus precios antes de lanzarla; con 3 intentos son unas 45 llamadas cortas.
 
 ## Qué salió en la clase
 
-30 intentos por versión con `openai/gpt-5.6-luna`, el 25/12/2026. Con otro modelo u otro día saldrá distinto.
+30 intentos por versión con `gpt-5.6-luna` de OpenAI, el 25/12/2026. Con otro modelo u otro día saldrá distinto.
 
 | Versión | Hay leche suficiente |
 |---|---|
@@ -159,7 +159,7 @@ print("Cajas:", cafe.cajas)
 
 | Qué ves | Qué hacer |
 |---|---|
-| `La API ha rechazado la petición (401)` o `(403)` | La clave no es correcta o no tiene permiso. En Colab, activa también el acceso del cuaderno al secreto |
-| `La API ha rechazado la petición (404)` | Ese modelo ya no existe. Cambia el nombre en `PROVEEDORES` |
-| `La API no responde` | Has llegado al límite por minuto. Espera un poco o baja `VECES` |
+| `AuthenticationError` o `PermissionDeniedError` | La clave no es correcta o no tiene permiso. En Colab, activa también el acceso del cuaderno al secreto |
+| `NotFoundError` | Ese modelo ya no existe. Cambia el nombre en `PROVEEDORES` |
+| `RateLimitError` | Has llegado al límite por minuto o por día. Espera un poco, baja `VECES` o cambia de proveedor |
 | `NameError` | Te has saltado una celda. Usa *Entorno de ejecución → Ejecutar todo* |
